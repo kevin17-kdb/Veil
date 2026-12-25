@@ -1,0 +1,4 @@
+PASS 17x9 pixels checked=61602 hidden=42542 fault pixels=33387 stalled cycles=34255 cycles=103426
+PASS 1920x1080 pixels checked=2073600 hidden=408390 fault pixels=0 stalled cycles=0 cycles=2073602
+PASS 1920x1080 pixels checked=2073600 hidden=1214480 fault pixels=1058880 stalled cycles=0 cycles=2073602
+PASS: mask, stall and missing policy
