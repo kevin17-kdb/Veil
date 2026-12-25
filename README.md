@@ -1,15 +1,62 @@
-# Veil | A streaming privacy filter for screen capture
+# Veil Studio 2.0
 
-A lecturer wants to project lab assignments while keeping scores and roll numbers private. A capture device could put Veil between a trusted video source and an encoder. The source supplies rectangles for each frame. Veil replaces pixels inside them with black before forwarding the stream. A capture card with this block would need a video receiver, a trustworthy settings source and a downstream video interface. This project implements the digital filter and its verification environment.
+Choose a window, cover private content, then share a separate filtered window. The same rectangle coordinates drive a synthesizable SystemVerilog video filter. You can compare a captured frame with the RTL pixel by pixel.
 
-## Start in two minutes
+## Start on Windows
+
+Download the repository ZIP and **extract it**. Choose either path.
+
+| Goal | Open |
+| --- | --- |
+| Try the editor and manual masking without installing dependencies | Open **studio/index.html** in Chrome or Edge |
+| Use local OCR and virtual camera support | Install 64-bit Python 3.12, then double-click **Start-Veil.bat** |
+| See the original full-HD fault replay | Open **Veil.html** |
+| Simulate the AXI hardware or plan a board experiment | Read the [FPGA guide](fpga/README.md) |
+
+The launcher creates a private Python environment on the first run and downloads the packages listed in studio/requirements.txt. Keep its terminal open. If the browser does not open, use the printed loopback URL. If capture is unavailable from a local file, use the launcher. Close the output and stop capture before closing the helper with Ctrl+C.
+
+## First demonstration
+
+1. Start with the fictional lab sheet. Select **Open output window**. Put it beside the control desk.
+2. Choose **Edit zones**. Observe the output go black. The editor alone shows the original. Use the × button to remove a mask, then drag a rectangle over a different field. Choose **Apply masks**.
+3. For an OCR-only demonstration, choose **Clear all** inside the editor and apply. Turn on **Automatic masking** with the helper running. Look for the email and roll-number column. Add a manual mask for marks. OCR does not automatically know which marks are private.
+4. Select **Capture window** and choose a separate application containing fictional data. Draw up to four rectangles and apply. Inspect the output before sharing. If the source is resized the desk may require a new capture.
+5. In a meeting, share **only the Veil — Output window**. Do not share the original, the control desk, or your entire screen. Avoid capturing Veil itself. Keep the desk visible to reduce browser throttling.
+6. For a camera feed on Windows, install the [OBS virtual camera driver](https://github.com/letmaik/pyvirtualcam#installation) with OBS Studio. Leave OBS's own sender stopped, click **Start virtual camera**, then select the virtual device in the meeting. Check the meeting preview. The window path works independently of the camera. No audio is captured.
+7. **Stop & blank output** ends capture and stops the camera sender. Also end sharing in the meeting. A meeting client may retain a previous frame.
+
+## How privacy works
+
+- Studio fits the captured image inside 1280 × 720. Manual masks stay at fixed coordinates. If you scroll or move a field, review the masks again.
+- Optional RapidOCR runs locally on each selected frame. Rules match likely emails, lab identifiers, long digit sequences and labels including OTP, PIN and password. The app expands some detections to full rows, groups aligned cells and combines overlapping boxes. It applies results to the scanned frame. While OCR runs you may see the last filtered frame. Expect lower frame rates with OCR enabled.
+- With no masks or more than four separate zones, output is black. A failed OCR request blanks output. An undetected field can still be visible when other masks exist. This is a prototype. Use synthetic data for evaluation.
+- The helper binds to loopback. OCR and Check RTL receive original frame data in local memory. The camera receives processed pixels. There is no remote inference service or automatic frame recording. **Save policy** downloads coordinates only.
+- Frame rate measures processed previews per second. Processing time includes local OCR when enabled and excludes downstream meeting latency. Masked area counts overlaps once. These figures are software measurements.
+- Browser masking is the default path. Check RTL invokes a simulated chip for one frame at a time. The [board runner](fpga/pynq_demo.py) is a separate experiment for a custom PYNQ overlay. No physical acceleration or timing closure is claimed.
+
+## Development and verification
+
+    python -m pip install -r studio/requirements.txt
+    python studio/server.py
+
+To test the new hardware and browser on Linux or WSL with the desktop dependencies installed, run the following from the repository root. A C++ compiler, Make and Verilator 5 are required.
+
+    bash fpga/build.sh
+    python tests/test_v2.py
+    python -m pip install playwright
+    python -m playwright install chromium
+    python tests/browser.py
+
+Set CHROME_BIN to an existing Chromium executable if needed. The browser test substitutes a generated video stream for a physical screen-selection prompt and runs real OCR and RTL. It does not start a camera unless VEIL_TEST_NO_CAMERA is explicitly set for a driverless test machine. See [verification notes](reports/v2.md).
+
+## Original 1080p RTL replay and core tests
 
 1. Open Veil.html offline. Drag the divider left to see the full filtered output. The original, normal and fault images are embedded. Never distribute such a comparison file containing real private data.
 2. Click Early EOL. The source incorrectly says a row ends halfway through. The core blacks out the offending pixel and every subsequent pixel in the frame. Earlier pixels have already left the circuit. Returning to Normal shows a separate clean run.
 3. Open reports/demo.vcd in GTKWave or follow the Vivado steps. Look at s_ready, m_ready, m_valid, m_rgb, m_hidden and m_fault. In the 4×2 test the two middle columns are masked. The output holds during three blocked cycles. On the second frame cfg_valid is low, so all eight outputs are black and flagged.
 4. Find the logic responsible in rtl/veil.sv. Start with s_ready, then read the x/y counters, hit vector and fault logic.
 
-## Vivado on Windows
+## Vivado on Windows for the original core
 
 Extract the whole folder, for example under C:/ece/Veil. In a fresh Vivado Tcl console run
 

@@ -1,0 +1,35 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Veil Studio • Screen privacy</title><link rel="stylesheet" href="style.css"></head>
+<body>
+<header><div class="brand"><svg viewBox="0 0 40 40" width="36" height="36" aria-hidden="true"><path fill="#99f5bc" d="M2 5h10l10 20-5 10zM27 5h11L25 31l-5-10z"/></svg>Veil <span>Studio</span></div><div class="badge" id="local">Browser mode</div></header>
+<main>
+<div class="top"><div><div class="eyebrow">SCREEN PRIVACY &nbsp; / &nbsp; 02</div><h1>Sharing desk</h1></div>
+<div class="actions"><button id="demo">Load sample</button><button id="capture" class="primary">＋ &nbsp; Capture window</button></div></div>
+<div class="grid"><section>
+<div class="viewer"><div class="rail"><span id="source">Sample • Lab portal</span><span id="status" role="status">Starting</span></div>
+<canvas id="screen" width="1280" height="720" aria-label="Local preview. Use Edit zones to draw masks."></canvas>
+<div class="rail"><span id="hint">Output preview</span><button id="edit">Edit zones</button></div></div>
+<div class="stats">
+<div>Frame rate<b id="rate">—</b></div><div>Processing<b id="time">—</b></div><div>Masked area<b id="area">—</b></div><div>Resolution<b>1280 × 720</b></div>
+</div>
+<div class="tools"><div><h3>Hardware check</h3><p id="checkText">Export mask coordinates for the FPGA test.</p></div><div class="actions"><button id="export">Save policy</button><button id="verify" disabled>Check RTL</button></div></div>
+</section>
+<aside>
+<div class="panel"><div class="row"><h2>Privacy zones</h2><span id="total" class="mono">0 / 4</span></div>
+<div id="list"></div>
+<div id="editing" hidden><div class="actions"><button id="clear">Clear all</button><button id="cancel">Cancel</button></div></div>
+<hr>
+<label class="row" for="ocr"><strong>Automatic masking</strong><input type="checkbox" id="ocr" disabled></label>
+<p id="ocrText">Start the local helper for text detection.</p>
+</div>
+<div class="panel"><h2>Share output</h2>
+<p>Share only the separate output window. Keep this control desk private.</p>
+<button class="full primary" id="output">Open output window ↗</button>
+<button class="full" id="camera" disabled>Start virtual camera</button>
+<button class="full stop" id="stop">Stop &amp; blank output</button>
+</div>
+</aside></div>
+<div id="notice" role="alert">The sample uses fictional data. Choose Edit zones to change the masks.</div>
+<footer>VEIL &nbsp; / &nbsp; RGB888 &nbsp; • &nbsp; 4 regions &nbsp; • &nbsp; Local processing <span>Screen only · No audio</span></footer>
+</main><video muted playsinline hidden></video><script src="app.js"></script></body></html>

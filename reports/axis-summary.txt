@@ -1,0 +1,27 @@
+Found and reported 0 problems.
+
+5. Printing statistics.
+
+=== veil_axis ===
+
+        +----------Local Count, excluding submodules.
+        | 
+     1074 wires
+     3739 wire bits
+       80 public wires
+     1243 public wire bits
+       12 ports
+       80 port bits
+     2937 cells
+      996   $_AND_
+      334   $_MUX_
+      312   $_NOT_
+      481   $_OR_
+      475   $_SDFFE_PN0P_
+        2   $_SDFFE_PN1P_
+      336   $_XOR_
+        1   $scopeinfo
+
+End of script. Logfile hash: b0d69e570c, time: 2.44s, user: 2.58s, system: 0.00s
+Yosys 0.72 (git sha1 fef57373c, Release, Clang /workspace/YoWASP/yosys/wasi-sdk-33.0-x86_64-linux/share/cmake/../..//bin/clang++ 22.1.0)
+Time spent: 21% 4x read_verilog (0 sec), 18% 24x opt_expr (0 sec), ...

@@ -1,0 +1,3 @@
+numpy>=1.26,<3
+rapidocr_onnxruntime==1.4.4
+pyvirtualcam==0.15.0

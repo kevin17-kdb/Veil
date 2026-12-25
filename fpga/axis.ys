@@ -1,0 +1,4 @@
+read_verilog -sv rtl/veil.sv rtl/veil_axis.sv
+synth -top veil_axis -flatten -noabc
+check -assert
+stat
